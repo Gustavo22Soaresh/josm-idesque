@@ -37,10 +37,10 @@ These work with the select tool. Areas that cross, share a side or have conflict
 
 ## Installing
 
-Requires JOSM 19700 or later and Java 17 or later. There is no release yet, so [build the plugin](#building) first.
+Requires JOSM 19700 or later and Java 17 or later. Download `idesque.jar` from the [releases page](https://github.com/Gustavo22Soaresh/josm-idesque/releases), or [build the plugin](#building) yourself.
 
 1. Close JOSM.
-2. Copy `build/libs/idesque.jar` to the JOSM plugins folder:
+2. Copy `idesque.jar` to the JOSM plugins folder:
    - Windows: `%APPDATA%\JOSM\plugins`
    - Linux: `~/.local/share/JOSM/plugins`
    - macOS: `~/Library/JOSM/plugins`
