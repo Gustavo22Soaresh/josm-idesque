@@ -17,6 +17,7 @@ iDesque is an independent project. It is not affiliated with the iD or JOSM proj
 
 - **Complete iD style:** colors, widths, dashes, area textures, direction arrows, pins with preset icons, and labels. The style is bundled with the plugin; there is nothing else to install.
 - **Fewer points on screen:** only tagged points, line ends and connections between ways are shown. The others appear on the way or area that is selected or under the mouse. A standalone point without tags is a white pin.
+- **Directions:** up close, cameras, benches, signs, traffic signals and anything else with a direction get iD's cone, pointing to where they face. It reads `direction` and tags such as `camera:direction`, as degrees (`90`), cardinal points (`NW`) or relative to the way (`forward`, `backward`), as well as `side`.
 - **iD's halo** behind lines, areas, points and icons under the mouse or selected, instead of JOSM's red lines, arrows and boxes. Members of the selected relation are highlighted in yellow.
 - **Smooth arrows and triangles** on lines, drawn as vectors.
 - **Adwaita cursors**, from GNOME, in the map tools.

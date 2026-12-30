@@ -1,28 +1,35 @@
 package org.openstreetmap.josm.plugins.idesque
 
 import java.awt.AlphaComposite
+import java.awt.Color
 import java.awt.Graphics2D
 import java.awt.RenderingHints
 import java.awt.geom.AffineTransform
 import java.awt.geom.Path2D
+import java.util.Collections
+import java.util.IdentityHashMap
 import kotlin.math.atan2
+import org.openstreetmap.josm.data.osm.INode
 import org.openstreetmap.josm.data.osm.IPrimitive
 import org.openstreetmap.josm.data.osm.IWay
+import org.openstreetmap.josm.data.osm.Node
 import org.openstreetmap.josm.data.osm.visitor.paint.MapRendererFactory
 import org.openstreetmap.josm.data.osm.visitor.paint.OffsetIterator
 import org.openstreetmap.josm.data.osm.visitor.paint.StyledMapRenderer
 import org.openstreetmap.josm.gui.NavigatableComponent
 import org.openstreetmap.josm.gui.draw.MapViewPath
+import org.openstreetmap.josm.gui.mappaint.mapcss.Selector.GeneralSelector
 import org.openstreetmap.josm.gui.mappaint.styleelement.MapImage
 import org.openstreetmap.josm.gui.mappaint.styleelement.RepeatImageElement.LineImageAlignment
+import org.openstreetmap.josm.gui.mappaint.styleelement.Symbol
 import org.openstreetmap.josm.gui.mappaint.styleelement.placement.PositionForAreaStrategy
 import org.openstreetmap.josm.spi.preferences.Config
 import org.openstreetmap.josm.tools.I18n.tr
 
 /**
- * JOSM's regular renderer with two differences: the arrows and triangles on lines are painted as vectors
+ * JOSM's regular renderer with three differences: the arrows and triangles on lines are painted as vectors
  * (JOSM turns them into images a few pixels wide and rotates them without smoothing, which looks jagged),
- * and area icons do not get the red selection rectangle.
+ * area icons do not get the red selection rectangle, and nodes with a direction get iD's cone.
  */
 class SmoothMapRenderer(g: Graphics2D, nc: NavigatableComponent, isInactiveMode: Boolean) :
     StyledMapRenderer(g, nc, isInactiveMode) {
@@ -71,6 +78,33 @@ class SmoothMapRenderer(g: Graphics2D, nc: NavigatableComponent, isInactiveMode:
         g.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, control)
     }
 
+    /** Up close and only with the bundled style, which turns the pins of these nodes into circles. */
+    private val showsDirections = !isInactiveMode &&
+        GeneralSelector.fromLevel(MIN_ZOOM_DIRECTIONS, Int.MAX_VALUE).contains(nc.dist100Pixel) && BundledStyle.isActive()
+
+    /** A node has several style elements; the cones go once, under the first of them. */
+    private val directed: MutableSet<INode> = Collections.newSetFromMap(IdentityHashMap())
+
+    override fun drawNodeIcon(
+        n: INode, img: MapImage, disabled: Boolean, selected: Boolean, member: Boolean, theta: Double,
+    ) {
+        drawDirections(n)
+        super.drawNodeIcon(n, img, disabled, selected, member, theta)
+    }
+
+    override fun drawNodeSymbol(n: INode, s: Symbol, fillColor: Color?, strokeColor: Color?) {
+        drawDirections(n)
+        super.drawNodeSymbol(n, s, fillColor, strokeColor)
+    }
+
+    private fun drawDirections(n: INode) {
+        if (!showsDirections || n !is Node || !n.isTagged || n.isDisabled || !directed.add(n)) return
+        val directions = Directions.of(n)
+        if (directions.isEmpty()) return
+        val p = mapState.getPointFor(n)
+        ViewCone.paint(g, p.inViewX, p.inViewY, directions)
+    }
+
     /** In iD the selection shows on the outline of the area, not on the icon. */
     override fun drawAreaIcon(
         osm: IPrimitive, img: MapImage, disabled: Boolean, selected: Boolean, member: Boolean, theta: Double,
@@ -81,6 +115,8 @@ class SmoothMapRenderer(g: Graphics2D, nc: NavigatableComponent, isInactiveMode:
     }
 
     companion object {
+        /** Same as in iD, and as the `.DIR` rules of the style. */
+        private const val MIN_ZOOM_DIRECTIONS = 18
         /** Takes the place of the default renderer, even after the user turns wireframe view on and off. */
         fun install() {
             val factory = MapRendererFactory.getInstance()

@@ -115,14 +115,14 @@ class SelectionOverlay(private val mapView: MapView) : MapViewPaintable {
         val isAddress = icon != null && ThemeLook.isAddress(icon)
         val body = when {
             isAddress -> Halo.addressPlate(p)
-            icon != null && node.parentWays.isEmpty() -> Halo.pin(p)
+            icon != null && !ThemeLook.isCircle(icon) -> Halo.pin(p)
             else -> null
         }
         if (body != null) {
             val view = Rectangle(0, 0, mv.width, mv.height)
             Halo.paint(g, view, opacity, listOf(Halo.stroked(body, 16.0)), listOf(body))
         } else {
-            val radius = if (icon != null) 8.0 else vertexRadius(mv, node)
+            val radius = if (icon != null && !ThemeLook.isDot(icon)) 8.0 else vertexRadius(mv, node)
             Halo.paintRing(g, opacity, p, radius + 0.5, radius + 4)
         }
         if (!node.isSelected) return

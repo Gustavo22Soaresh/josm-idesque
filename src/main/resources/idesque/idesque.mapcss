@@ -12640,6 +12640,17 @@ node|z17-[name]!:unconnected {
 node|z16-[name]:unconnected {
     text-offset-y: 11;
 }
+/* Up close, iD draws points with a direction as circles instead of pins. The plugin adds the cone
+   (Directions.kt), which on a standalone point can only come from a number or a cardinal point. */
+node|z18-[direction=~/(?i)(^|;)\s*([+-]?[0-9.]+|[nsew]|[ns][ew]|nn[ew]|ss[ew]|e[ns]e|w[ns]w|(north|south|east|west)+)\s*(;|$)/]:unconnected,
+node|z18-[/:direction$/=~/(?i)(^|;)\s*([+-]?[0-9.]+|[nsew]|[ns][ew]|nn[ew]|ss[ew]|e[ns]e|w[ns]w|(north|south|east|west)+)\s*(;|$)/]:unconnected {
+    set DIR;
+}
+node|z18-:unconnected.DIR {
+    icon-image: concat("idesque/vertex/", get(regexp_match(".*/pin/(.+[.]svg).*", prop("icon-image")), 1));
+    icon-offset-y: 0;
+    text-offset-y: 0;
+}
 node|z17-["addr:housename"][!/^(@template|advertising|aerialway|aeroway|amenity|animal|attraction|barrier|bridge:support|building|cemetery|ceremonial_gate|climbing|club|community_centre|craft|disc_golf|disused:aeroway|disused:amenity|disused:railway|disused:shop|education|emergency|golf|healthcare|highway|historic|indoor|industrial|internet_access|landuse|leisure|man_made|manhole|marker|memorial|military|natural|office|pipeline|place|playground|police|polling_station|power|public_transport|railway|residential|seamark:harbour:category|seamark:type|shop|telecom|tourism|traffic_sign|waterway)$/][!name]:unconnected {
     icon-image: "idesque/pin/_address.svg";
     icon-offset-y: 0;

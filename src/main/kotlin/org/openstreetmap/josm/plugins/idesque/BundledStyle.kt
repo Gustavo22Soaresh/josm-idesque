@@ -27,6 +27,8 @@ object BundledStyle {
         if (MapPaintStyles.getStyles().styleSources.isNotEmpty()) MapPaintStyles.readFromPreferences()
     }
 
+    fun isActive(): Boolean = MapPaintStyles.getStyles().styleSources.any { it.active && it.url == URL }
+
     internal fun withStyle(current: List<SourceEntry>): List<SourceEntry> =
         current.filter { it.url != URL }.map { old ->
             SourceEntry(old.type, old.url, old.name, old.title, false)

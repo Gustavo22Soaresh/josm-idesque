@@ -59,7 +59,7 @@ class PinGrab(private val mapView: MapView) : AWTEventListener {
             .filter { mapView.isSelectablePredicate.test(it) && it.parentWays.isEmpty() }
             .filter { node ->
                 val icon = look.icon(node)
-                icon != null && area(mapView.getPoint(node), ThemeLook.isAddress(icon)).contains(mouse)
+                icon != null && !ThemeLook.isCircle(icon) && area(mapView.getPoint(node), ThemeLook.isAddress(icon)).contains(mouse)
             }
             .maxByOrNull { mapView.getPoint(it).y } // in iD, the lowest pin is in front
     }

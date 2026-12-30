@@ -52,6 +52,12 @@ class ThemeLook(private val metersPer100Px: Double) {
     companion object {
         fun isAddress(icon: MapImage) = icon.name.endsWith("/_address.svg")
 
+        /** Circles are centered on the node, unlike pins: vertices, and points with a direction up close. */
+        fun isCircle(icon: MapImage) = "/vertex/" in icon.name
+
+        /** Point with a direction but no preset icon. */
+        fun isDot(icon: MapImage) = icon.name.endsWith("/vertex/_.svg")
+
         private const val DEFAULT_LINE_WIDTH = 3.0
         private val ICONS = HashMap<String, MapImage>()
     }

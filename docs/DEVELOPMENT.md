@@ -23,7 +23,9 @@
 | `SelectionOverlay.kt` | Paints those vertices, the halo and the selected icons on top of the map. |
 | `Halo.kt` | Shapes and painting of iD's halo. |
 | `ThemeLook.kt` | Asks the style how an object is drawn, so that the halo fits it. |
-| `SmoothMapRenderer.kt` | Replaces JOSM's renderer to paint line arrows as vectors. |
+| `SmoothMapRenderer.kt` | Replaces JOSM's renderer to paint line arrows as vectors and direction cones. |
+| `Directions.kt` | Works out where a node faces from its tags and ways. Same rules as `osmNode.directions` in iD. |
+| `ViewCone.kt` | Shape of the direction cone. `SmoothMapRenderer` paints it under the node's icon, from zoom 18. |
 | `LineMarker.kt` | Reads the SVGs in `oneway/` and `sided/`, which can therefore only have simple paths. |
 | `CursorTheme.kt`, `MapCursor.kt` | Replace JOSM's map cursors. |
 | `PinGrab.kt` | Makes the whole pin respond to the mouse, by shifting the event to the node's position before JOSM sees it. |
@@ -35,7 +37,7 @@
 ## How the style is generated
 
 - Rules are sorted by CSS specificity, since MapCSS applies them in order.
-- MapCSS classes stand in for iD's classes: `.A` (is an area), `.MP` (outline without tags of a multipolygon), `.P_<key>` (primary tag), `.ST_<status>` (lifecycle) and `.SF_<surface>`.
+- MapCSS classes stand in for iD's classes: `.A` (is an area), `.MP` (outline without tags of a multipolygon), `.P_<key>` (primary tag), `.ST_<status>` (lifecycle), `.SF_<surface>` and `.DIR` (standalone point with a direction, drawn as a circle instead of a pin up close).
 - Icons follow iD's rule (`shouldSkipIcon` in `modules/svg/labels.js`): buildings, land use and natural areas only get an icon when they are also a point of interest.
 
 ## Texts
@@ -63,6 +65,7 @@ The command fails on syntax errors. It does not simulate selection, and it uses 
 - The text of a line uses the `z-index` of its own layer. Line names are in `::label` so that arrows and bridges do not cover them.
 - `repeat-image` becomes an image a few pixels wide, rotated without smoothing and cut at bends.
 - A node with a transparent symbol can still be clicked and highlighted.
+- `prop("icon-image")` returns an icon reference, not the file name; take the name out of it with `regexp_match`.
 - A positive `icon-offset-y` moves the icon down; a positive `text-offset-y` moves the text up.
 - MapCSS regular expressions do not accept `\-`.
 - `fill-extent` and transparent round symbols are expensive at far zoom levels.
