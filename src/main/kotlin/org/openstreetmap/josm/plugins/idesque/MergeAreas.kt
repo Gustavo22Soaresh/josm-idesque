@@ -53,7 +53,7 @@ object MergeAreas {
     }
 
     /** In JOSM, clicking a multipolygon selects its outline; here that stands for the whole relation. */
-    private fun multipolygonDrawnBy(way: Way): Relation? {
+    internal fun multipolygonDrawnBy(way: Way): Relation? {
         if (way.isTagged) return null
         return way.referrers.filterIsInstance<Relation>().filter { it.isMultipolygon }.singleOrNull()?.takeIf { relation ->
             !relation.hasIncompleteMembers() && relation.members.any { it.member === way && it.role != "inner" }
@@ -61,7 +61,7 @@ object MergeAreas {
     }
 
     /** Roundabouts and other closed roads are lines, not areas. */
-    private fun isArea(way: Way): Boolean = way.isClosed && way.nodesCount > 3 && !way.hasIncompleteNodes() &&
+    internal fun isArea(way: Way): Boolean = way.isClosed && way.nodesCount > 3 && !way.hasIncompleteNodes() &&
         (way.hasTag("area", "yes") || LINES.none(way::hasKey))
 
     fun merge(dataSet: DataSet, pieces: Set<OsmPrimitive>): Result {

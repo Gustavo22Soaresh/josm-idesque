@@ -30,12 +30,25 @@ msgstr "Conectar pontos ao arrastar"
 msgid "Connects a point to another point or line when it is dragged close to it. Hold Alt to avoid connecting."
 msgstr "Ao arrastar um ponto para perto de outro ou de uma linha, conecta os dois. Segure Alt para não conectar."
 
+# Merging
+msgid "Merge, as in iD"
+msgstr "Combinar, como no iD"
+
+msgid "Merges the selected areas into a multipolygon, or a point into the selected line or area (C key)."
+msgstr "Junta as áreas selecionadas em um multipolígono, ou um ponto com a linha ou área selecionada (tecla C)."
+
+msgid "Merge point into area"
+msgstr "Combinar ponto com a área"
+
+msgid "Merge point into line"
+msgstr "Combinar ponto com a linha"
+
+msgid "The objects have different values. Choose which ones to keep:"
+msgstr "Os objetos têm valores diferentes. Escolha quais manter:"
+
 # Merging areas
 msgid "Merge into multipolygon"
 msgstr "Combinar em multipolígono"
-
-msgid "Merges the selected areas: the inner one becomes a hole in the outer one (C key)."
-msgstr "Junta as áreas selecionadas: a que está dentro vira um furo na de fora (tecla C)."
 
 msgid "Create multipolygon"
 msgstr "Criar multipolígono"

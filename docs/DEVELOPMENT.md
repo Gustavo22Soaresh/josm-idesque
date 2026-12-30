@@ -32,7 +32,9 @@
 | `DragConnect.kt` | Snaps and connects a dragged point. Also shifts the event, so it must be installed after `PinGrab`. |
 | `AddPoint.kt` | Adds a point by double-clicking a line. |
 | `Lasso.kt` | Turns on JOSM's own lasso during Shift + drag. |
-| `MergeAreas.kt`, `MergeAreasAction.kt` | Merge areas into a multipolygon; the keys, the menu item and the pop-up menu. |
+| `MergeAreas.kt` | Merges areas into a multipolygon. |
+| `MergePoints.kt` | Merges points into a line or area. Same rules as `actionMerge` in iD, except for tags with different values. |
+| `MergeAction.kt` | The keys, the menu item and the pop-up menu for both, and the dialog for tags with different values. |
 
 ## How the style is generated
 

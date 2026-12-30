@@ -31,9 +31,10 @@ iDesque is an independent project. It is not affiliated with the iD or JOSM proj
 | Shift + drag | Draws a freehand area and adds what is inside to the selection. Without Shift, you still get JOSM's rectangle. |
 | Drag a point close to another point or line | Snaps to it and connects on release. Hold Alt to avoid connecting. |
 | C with areas selected | Merges them into a multipolygon: inner areas become holes and the outer area's tags move to the relation. |
-| M or right-click with areas selected | Opens a menu with the same option. |
+| C with a point and a line or area selected | Merges the point into it: the tags and relations move to the line or area. A point already in OSM becomes one of its nodes, to keep its history. If a tag has different values, you choose which one to keep. |
+| M or right-click with any of these selected | Opens a menu with the same option. |
 
-These work with the select tool. Areas that cross, share a side or have conflicting tags are refused with a message. When the selection is not made of areas, C and M keep their usual JOSM behavior.
+These work with the select tool. Areas that cross, share a side or have conflicting tags are refused with a message. With any other selection, C and M keep their usual JOSM behavior.
 
 ## How it differs from other iD-like styles
 
@@ -47,7 +48,7 @@ JOSM already has good map paint styles inspired by iD: [iD](https://josm.openstr
 | **Points in the middle of lines, up close** | Hidden until the line is selected or under the mouse | Always shown | Always shown |
 | **Selection and mouse highlight** | iD's halo | JOSM's | JOSM's |
 | **Direction cones** | Yes | No | Yes |
-| **Editing** | Freehand selection, connecting by dragging, merging areas | Not changed | Not changed |
+| **Editing** | Freehand selection, connecting by dragging, merging areas and points | Not changed | Not changed |
 | **Cursors** | Adwaita | JOSM's | JOSM's |
 | **Speed limits on the map** | No | On traffic signs | On ways |
 | **Warnings on the map** | No | `fixme` and `note` tags | Several checks, can be turned off |

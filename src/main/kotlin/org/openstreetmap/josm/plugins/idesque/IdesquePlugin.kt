@@ -18,7 +18,7 @@ class IdesquePlugin(info: PluginInformation) : Plugin(info) {
     private var cursors: CursorTheme? = null
     private var lasso: Lasso? = null
     private var dragConnect: DragConnect? = null
-    private var mergeAreas: MergeAreasAction? = null
+    private var merge: MergeAction? = null
 
     init {
         // A problem with the styles must not keep the plugin from loading.
@@ -44,7 +44,7 @@ class IdesquePlugin(info: PluginInformation) : Plugin(info) {
         // These go away together with the old map, so they never need to be removed.
         newFrame?.mapView?.let { map ->
             map.addMouseListener(AddPointOnDoubleClick(map))
-            mergeAreas?.let { map.addMouseListener(it.RightClick(map)) }
+            merge?.let { map.addMouseListener(it.RightClick(map)) }
         }
     }
 
@@ -59,8 +59,8 @@ class IdesquePlugin(info: PluginInformation) : Plugin(info) {
 
     /** The plugin loads before the menu exists, so the items are only added with the first map. */
     private fun addMenu() {
-        if (mergeAreas != null) return
-        val merge = MergeAreasAction().also { mergeAreas = it }
+        if (merge != null) return
+        val merge = MergeAction().also { merge = it }
         val toggle = DragConnect.Toggle()
         val item = JCheckBoxMenuItem(toggle)
         toggle.addButtonModel(item.model)
