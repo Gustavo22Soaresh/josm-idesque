@@ -5,9 +5,9 @@ A [JOSM](https://josm.openstreetmap.de) plugin that makes the map look and feel 
 > [!WARNING]
 > **This plugin is in testing.** Expect bugs and changes between versions. It changes how you select, drag and connect objects, so review your edits before uploading them to OpenStreetMap, and please report anything odd in the issues.
 
-![JOSM with iDesque: streets, buildings and a selected house drawn as in iD, over aerial imagery](docs/screenshot.webp)
+![JOSM with iDesque: roads, shops with pins, a selected school with iD's red halo and two cameras with direction cones, over aerial imagery](docs/screenshot.webp)
 
-*Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Aerial imagery © Microsoft Bing. The screenshot was taken before the plugin was renamed, so the style shows up as "Tema iD" in the list.*
+*Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Aerial imagery © Microsoft Bing.*
 
 iDesque is an independent project. It is not affiliated with the iD or JOSM projects.
 
@@ -34,6 +34,27 @@ iDesque is an independent project. It is not affiliated with the iD or JOSM proj
 | M or right-click with areas selected | Opens a menu with the same option. |
 
 These work with the select tool. Areas that cross, share a side or have conflicting tags are refused with a message. When the selection is not made of areas, C and M keep their usual JOSM behavior.
+
+## How it differs from other iD-like styles
+
+JOSM already has good map paint styles inspired by iD: [iD](https://josm.openstreetmap.de/wiki/Styles/iD), by Leif Rasmussen; [Better-iD](https://github.com/Maerek/Better-iD), by Maerek, based on it; and [Better JOSM](https://github.com/Yukiroshi/Clean-JOSM), by Yukiro. They are styles only, so they can change how the map is drawn but not how it behaves. iDesque is a plugin with a style inside, so it can do both.
+
+| | iDesque | iD and Better-iD | Better JOSM |
+|---|---|---|---|
+| **What it is** | Plugin with its own style | Style | Style |
+| **Where the look comes from** | Generated from iD's source code and presets | Written by hand, with iD's colors for roads | Written by hand, with its own colors |
+| **Icons** | iD's, in pins and circles | Mostly JOSM's | JOSM's and others |
+| **Points in the middle of lines, up close** | Hidden until the line is selected or under the mouse | Always shown | Always shown |
+| **Selection and mouse highlight** | iD's halo | JOSM's | JOSM's |
+| **Direction cones** | Yes | No | Yes |
+| **Editing** | Freehand selection, connecting by dragging, merging areas | Not changed | Not changed |
+| **Cursors** | Adwaita | JOSM's | JOSM's |
+| **Speed limits on the map** | No | On traffic signs | On ways |
+| **Warnings on the map** | No | `fixme` and `note` tags | Several checks, can be turned off |
+
+**Which one to choose?** Use iDesque if you want JOSM to feel like iD. Use one of the others if you only want a different look, prefer not to install a plugin still in testing, or need speed limits and warnings on the map.
+
+*Compared in December 2026 with iD 0.104, Better-iD 1.0 and Better JOSM 1.2. If something is wrong or out of date, please open an issue.*
 
 ## Installing
 
