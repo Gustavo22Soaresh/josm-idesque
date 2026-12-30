@@ -90,4 +90,8 @@ To add a language, copy [`po/pt_BR.po`](po/pt_BR.po) to `po/<language>.po`, usin
 
 ## License
 
-The license of the plugin's own code has not been chosen yet. The parts that come from other projects keep their own licenses, listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Copyright © 2026 Gustavo Soares
+
+iDesque is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either [version 2](LICENSE) of the License, or (at your option) any later version. This is the same license as JOSM. It comes with no warranty.
+
+The parts that come from other projects keep their own licenses, listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Some of them are only compatible with version 3 of the GPL, so the compiled `idesque.jar`, which includes them, is distributed under [version 3](https://www.gnu.org/licenses/gpl-3.0.html) or later.

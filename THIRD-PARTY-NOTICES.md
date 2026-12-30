@@ -1,6 +1,7 @@
 # Third-party notices
 
-iDesque includes work from the projects below, adapted to JOSM.
+iDesque's own code is licensed under the GNU GPL, version 2 or later (see [LICENSE](LICENSE)). It includes work
+from the projects below, adapted to JOSM, which keep their own licenses.
 
 | What | Project | License |
 |---|---|---|

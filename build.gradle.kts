@@ -83,7 +83,7 @@ tasks.jar {
     from({ configurations.runtimeClasspath.get().map { zipTree(it) } }) {
         exclude("META-INF/MANIFEST.MF", "META-INF/versions/**", "**/module-info.class")
     }
-    from("THIRD-PARTY-NOTICES.md") { into("META-INF") }
+    from(listOf("LICENSE", "THIRD-PARTY-NOTICES.md")) { into("META-INF") }
     val portuguese = "[Em testes] Deixa o mapa com a cara do editor iD: estilo embutido, pontos, cursores e seleção."
     manifest {
         attributes(
