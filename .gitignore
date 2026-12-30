@@ -1,0 +1,13 @@
+# iD sources downloaded by scripts/update.sh
+.sources/
+__pycache__/
+
+# Gradle and Kotlin
+build/
+.gradle/
+.kotlin/
+
+# IDEs
+.idea/
+.vscode/
+*.iml

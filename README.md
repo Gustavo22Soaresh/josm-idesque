@@ -1,0 +1,93 @@
+# iDesque
+
+A [JOSM](https://josm.openstreetmap.de) plugin that makes the map look and feel like the [iD editor](https://github.com/openstreetmap/iD).
+
+> [!WARNING]
+> **This plugin is in testing.** Expect bugs and changes between versions. It changes how you select, drag and connect objects, so review your edits before uploading them to OpenStreetMap, and please report anything odd in the issues.
+
+![JOSM with iDesque: streets, buildings and a selected house drawn as in iD, over aerial imagery](docs/screenshot.webp)
+
+*Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Aerial imagery © Microsoft Bing. The screenshot was taken before the plugin was renamed, so the style shows up as "Tema iD" in the list.*
+
+iDesque is an independent project. It is not affiliated with the iD or JOSM projects.
+
+## Features
+
+### Look
+
+- **Complete iD style:** colors, widths, dashes, area textures, direction arrows, pins with preset icons, and labels. The style is bundled with the plugin; there is nothing else to install.
+- **Fewer points on screen:** only tagged points, line ends and connections between ways are shown. The others appear on the way or area that is selected or under the mouse. A standalone point without tags is a white pin.
+- **iD's halo** behind lines, areas, points and icons under the mouse or selected, instead of JOSM's red lines, arrows and boxes. Members of the selected relation are highlighted in yellow.
+- **Smooth arrows and triangles** on lines, drawn as vectors.
+- **Adwaita cursors**, from GNOME, in the map tools.
+
+### Editing
+
+| Action | What it does |
+|---|---|
+| Click anywhere on a pin | Selects the point, from the head of the pin to its tip. Also works with the delete tool. |
+| Double-click a line | Adds a point there, shared by all the ways that have that segment. |
+| Shift + drag | Draws a freehand area and adds what is inside to the selection. Without Shift, you still get JOSM's rectangle. |
+| Drag a point close to another point or line | Snaps to it and connects on release. Hold Alt to avoid connecting. |
+| C with areas selected | Merges them into a multipolygon: inner areas become holes and the outer area's tags move to the relation. |
+| M or right-click with areas selected | Opens a menu with the same option. |
+
+These work with the select tool. Areas that cross, share a side or have conflicting tags are refused with a message. When the selection is not made of areas, C and M keep their usual JOSM behavior.
+
+## Installing
+
+Requires JOSM 19700 or later and Java 17 or later. There is no release yet, so [build the plugin](#building) first.
+
+1. Close JOSM.
+2. Copy `build/libs/idesque.jar` to the JOSM plugins folder:
+   - Windows: `%APPDATA%\JOSM\plugins`
+   - Linux: `~/.local/share/JOSM/plugins`
+   - macOS: `~/Library/JOSM/plugins`
+3. Open JOSM, check **idesque** in *Preferences > Plugins* and restart if asked to.
+
+If you used the earlier version of this plugin, called **temaid**, uncheck it and delete `temaid.jar`. The two must not run together.
+
+### What changes in your JOSM
+
+The first time it runs, the plugin:
+
+- activates the **iDesque** map paint style and deactivates the others, without removing them from the list;
+- turns off JOSM's own highlight under the mouse (`draw.target-highlight`), which would paint red over the halo;
+- turns off virtual nodes, the small yellow crosses in the middle of segments (`mappaint.node.virtual-size`).
+
+It does this only once. After that, whatever you choose in the preferences is respected. These settings are not restored when the plugin is removed: turn them back on in the preferences.
+
+## Options
+
+| Where | Option |
+|---|---|
+| Map paint style settings | **Fill only the border of areas, as in iD** |
+| Tools menu | **Connect points when dragging** (`idesque.dragconnect`) |
+| Advanced preferences | `idesque.vertices.hover`: set to `false` to show the other points only on selection |
+| Advanced preferences | `idesque.cursors`: set to `false` to go back to JOSM's cursors (requires a restart) |
+
+## Known limitations
+
+- Icons of presets that iD limits to certain countries are only included for Brazil.
+- iD only edits up close. At far zoom levels the lines are thinner than iD's, to keep the map readable.
+- The lasso and the cursors rely on JOSM internals. If a JOSM update changes them, those features fall back to JOSM's own.
+
+## Building
+
+You need a JDK 17 or later, with `JAVA_HOME` pointing to it. In this folder:
+
+```sh
+./gradlew build
+```
+
+This runs the tests and creates `build/libs/idesque.jar`. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for how the code is organized and how to regenerate the style when iD changes.
+
+## Translating
+
+The plugin follows the language set in JOSM. It is available in **English** and **Portuguese**.
+
+To add a language, copy [`po/pt_BR.po`](po/pt_BR.po) to `po/<language>.po`, using JOSM's code for it (`de`, `fr`, `es`), and translate the `msgstr` lines. The build picks it up on its own. Write `’` instead of `'`, which JOSM treats as a special character.
+
+## License
+
+The license of the plugin's own code has not been chosen yet. The parts that come from other projects keep their own licenses, listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

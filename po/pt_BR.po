@@ -1,0 +1,61 @@
+# Brazilian Portuguese translation of iDesque.
+# Also used for European Portuguese until there is a po/pt.po.
+msgid ""
+msgstr ""
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# Map style
+msgid "The JOSM map with the look of the iD editor."
+msgstr "O mapa do JOSM com o visual do editor iD."
+
+msgid "Fill only the border of areas, as in iD"
+msgstr "Preencher só a borda das áreas, como no iD"
+
+msgid "JOSM renderer with smooth arrows on lines"
+msgstr "Desenhista do JOSM com setas lisas nas linhas"
+
+# Points on lines
+msgid "Add point to line"
+msgstr "Criar ponto na linha"
+
+msgid "Connect point to line"
+msgstr "Conectar ponto à linha"
+
+msgid "Connect points when dragging"
+msgstr "Conectar pontos ao arrastar"
+
+msgid "Connects a point to another point or line when it is dragged close to it. Hold Alt to avoid connecting."
+msgstr "Ao arrastar um ponto para perto de outro ou de uma linha, conecta os dois. Segure Alt para não conectar."
+
+# Merging areas
+msgid "Merge into multipolygon"
+msgstr "Combinar em multipolígono"
+
+msgid "Merges the selected areas: the inner one becomes a hole in the outer one (C key)."
+msgstr "Junta as áreas selecionadas: a que está dentro vira um furo na de fora (tecla C)."
+
+msgid "Create multipolygon"
+msgstr "Criar multipolígono"
+
+# {0} is one of the reasons below
+msgid "Cannot merge: {0}"
+msgstr "Não dá para combinar: {0}"
+
+msgid "One of the multipolygons is a member of another relation."
+msgstr "Um dos multipolígonos faz parte de outra relação."
+
+msgid "One of the multipolygons has an open outline."
+msgstr "Um dos multipolígonos tem uma borda aberta."
+
+msgid "The areas share a side."
+msgstr "As áreas têm um lado em comum."
+
+msgid "The outlines of the areas cross each other."
+msgstr "As bordas das áreas se cruzam."
+
+# {0} is a tag key, {1} and {2} are its values
+msgid "The areas have different values for {0}: {1} and {2}."
+msgstr "As áreas têm valores diferentes em {0}: {1} e {2}."
